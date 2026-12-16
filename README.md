@@ -48,10 +48,15 @@ npm run build      # 生产构建 → dist/
 
 ### Android APK（无需 Gradle / Android Studio）
 
+**直接下载（v0.1.0）**：
+- [Pulse-0.1.0.apk](https://raw.githubusercontent.com/kallcurry/Fitness/main/Pulse-0.1.0.apk)（287 KB，已签名）
+- 传到手机后直接安装即可（需允许"安装未知来源应用"）
+
+**自己打包**：
 ```bash
 npm run build                 # 生成 dist/
 ./build-apk.sh                # 产出 dist/pulse-0.1.0.apk（可用 VERSION=0.2.0 覆盖版本号）
-adb install dist/pulse-0.1.0.apk   # 或把 apk 拷到手机直接安装
+adb install dist/pulse-0.1.0.apk
 ```
 
 - 管线：aapt2 → javac → d8 → zipalign → apksigner，SDK 取自 `../.tools/android/sdk`（build-tools 35.0.1 + platform 35）
