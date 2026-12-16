@@ -1,11 +1,14 @@
 import { useParams } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom'
 import { getAction, MUSCLE_COLOR } from '../data/actions'
+import { getVideos } from '../data/videos'
+import VideoPlayer from '../components/VideoPlayer'
 
 export default function ActionDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
   const a = getAction(id)
+  const video = getVideos(id)[0] || null
 
   if (!a) return <div className="p-4 text-t2">未找到该动作</div>
 
@@ -24,11 +27,8 @@ export default function ActionDetail() {
         <div className="text-amber-400 mt-2">{'★'.repeat(a.difficulty)}{'☆'.repeat(5 - a.difficulty)}</div>
       </div>
 
-      {/* 视频占位 */}
-      <div className="aspect-video rounded-2xl bg-bg flex flex-col items-center justify-center gap-2">
-        <div className="text-4xl">🎬</div>
-        <div className="text-t2 text-sm">90 秒教学视频（V2.0）</div>
-      </div>
+      {/* 教学视频 */}
+      <VideoPlayer video={video} />
 
       {/* 组次呼吸 */}
       <div className="grid grid-cols-2 gap-2">

@@ -1,0 +1,14 @@
+{
+  "name": "PULSE·脉冲",
+  "short_name": "脉冲",
+  "description": "健身训练 · 动作库 · 智能计划 · 社区",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0E1A",
+  "theme_color": "#FF6A3D",
+  "icons": [
+    { "src": "/favicon.ico", "sizes": "64x64", "type": "image/x-icon" },
+    { "src": "/src/favicon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/pwa-icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { ACTIONS, MUSCLE_COLOR } from '../data/actions'
+import { getVideos } from '../data/videos'
+import VideoPlayer from '../components/VideoPlayer'
 import { addSession } from '../lib/storage'
 
 export default function Workout() {
@@ -18,6 +20,7 @@ function FollowUp({ action }) {
   const [seconds, setSeconds] = useState(0)
   const [running, setRunning] = useState(false)
   const [resting, setResting] = useState(false)
+  const [showVideo, setShowVideo] = useState(false)
   const timerRef = useRef(null)
 
   useEffect(() => {
@@ -45,6 +48,8 @@ function FollowUp({ action }) {
     alert('训练完成！已记录 ' + setsDone.length + ' 组')
   }
 
+  const video = getVideos(action.id)[0] || null
+
   const mm = String(Math.floor(seconds / 60)).padStart(2, '0')
   const ss = String(seconds % 60).padStart(2, '0')
 
@@ -63,11 +68,27 @@ function FollowUp({ action }) {
         </div>
       </div>
 
-      {/* 视频占位 */}
-      <div className="aspect-video rounded-2xl bg-bg flex flex-col items-center justify-center gap-2">
-        <div className="text-4xl">▶️</div>
-        <div className="text-t2 text-sm">教学视频（V2.0 接入）</div>
-      </div>
+      {/* 教学视频（V2.0 接入） */}
+      {video ? (
+        <div>
+          <button
+            onClick={() => setShowVideo(o => !o)}
+            className="btn-ghost w-full text-sm"
+          >
+            {showVideo ? '收起教学视频' : '▶ 看教学'}
+          </button>
+          {showVideo && (
+            <div className="mt-2">
+              <VideoPlayer video={video} compact />
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="aspect-video rounded-2xl bg-bg flex flex-col items-center justify-center gap-2">
+          <div className="text-4xl">🎬</div>
+          <div className="text-t2 text-sm">该动作教学视频即将上线</div>
+        </div>
+      )}
 
       {/* 计时器 */}
       <div className="card text-center">

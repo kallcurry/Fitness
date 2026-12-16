@@ -12,7 +12,10 @@ JAVAC="${JAVAC:-/snap/pycharm/161/jbr/bin/javac}"   # system JDKs here are JRE-o
 KEYTOOL="${KEYTOOL:-/usr/lib/jvm/java-1.21.0-openjdk-amd64/bin/keytool}"
 BUILD="$ROOT/build/manual"
 DIST="$ROOT/dist"
-VERSION="${VERSION:-0.1.0}"
+# Version comes from package.json unless overridden with VERSION=x.y.z
+if [[ -z "${VERSION:-}" ]]; then
+  VERSION="$(python3 -c "import json;print(json.load(open('$ROOT/package.json'))['version'])")"
+fi
 
 # The plain-WebView wrapper lives in the repo's android-standalone dir;
 # it replaces Capacitor's BridgeActivity so the APK has zero external deps.
