@@ -1,0 +1,9 @@
+node_modules/
+npm-cache/
+dist/
+build/
+android/.gradle/
+android/app/build/
+ios/Pulse/Pulse.xcodeproj/project.xcworkspace/xcuserdata/
+*.iml
+.DS_Store
