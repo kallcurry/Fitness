@@ -7,9 +7,8 @@ import { FORM_RULES } from '../data/formRules'
 async function loadPoseLandmarker() {
   const vision = await import('@mediapipe/tasks-vision')
   const { FilesetResolver, PoseLandmarker } = vision
-  const resolver = FilesetResolver.forVisionTasks(
-    'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/wasm'
-  )
+  // wasm 从本地 public/mediapipe/wasm 加载（离线可用，不依赖 CDN）
+  const resolver = FilesetResolver.forVisionTasks('/mediapipe/wasm')
   const modelAsset = new URL('/models/pose_landmarker_lite.task', import.meta.url).href
   const landmarker = await PoseLandmarker.createFromOptions(resolver, {
     baseOptions: { modelAsset: modelAsset, delegate: 'CPU' },
